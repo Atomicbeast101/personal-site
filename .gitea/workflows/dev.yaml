@@ -88,7 +88,7 @@ jobs:
           name: resume
           path: ./
 
-      - name: Upload files to gitea-pages container
+      - name: Upload files
         env:
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
         run: |
