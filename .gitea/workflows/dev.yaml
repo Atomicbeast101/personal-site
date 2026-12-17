@@ -90,7 +90,7 @@ jobs:
       
       - name: Debug
         run: |
-          nslookup ${{ vars.SSH_HOST }}
+          dig ${{ vars.SSH_HOST }}
 
       # - name: Upload files to gitea-pages container
       #   uses: appleboy/scp-action@v1
