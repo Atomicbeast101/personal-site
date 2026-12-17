@@ -92,6 +92,8 @@ jobs:
           name: resume
           path: ./
 
+      - run: ls ./
+
       - name: Upload files
         env:
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
