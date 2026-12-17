@@ -89,12 +89,14 @@ jobs:
           path: ./
       
       - name: Upload files to gitea-pages container
-        shell: bash
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-        run: |
-          scp ./* ${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ vars.SSH_HOST }}
+          username: ${{ vars.SSH_USERNAME }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: 22
+          source: ./*
+          target: /root/apps/data/gitea-pages/
 
   report:
     name: Report
