@@ -64,11 +64,11 @@ jobs:
         with:
           hugo-version: 'latest'
           extended: true
-        
-      - run: ls ./site
 
       - name: Build Hugo Site
         run: hugo --source site --minify --buildDrafts
+        
+      - run: ls ./site
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
