@@ -90,7 +90,8 @@ jobs:
       
       - name: Debug
         run: |
-          dig ${{ vars.SSH_HOST }}
+          ping 192.168.1.205
+          ping docker.potato.lab
 
       # - name: Upload files to gitea-pages container
       #   uses: appleboy/scp-action@v1
