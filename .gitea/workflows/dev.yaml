@@ -68,15 +68,13 @@ jobs:
           extended: true
 
       - name: Build Hugo Site
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          publish_dir: ./public
-
+        run: hugo --source site --minify --buildDrafts
+        
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
         with:
           name: site
-          path: ./public
+          path: ./site/public
 
   publish:
     name: Publish
@@ -95,8 +93,6 @@ jobs:
         with:
           name: resume
           path: ./
-
-      - run: ls ./
 
       - name: Upload files
         env:
