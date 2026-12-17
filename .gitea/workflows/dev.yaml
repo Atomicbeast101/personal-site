@@ -89,10 +89,12 @@ jobs:
           path: ./
 
       - name: Upload files to gitea-pages container
+        env:
+          SSH_PASS: ${{ secrets.SSH_PASSWORD }}
         run: |
           apt update
           apt install sshpass -y
-          sshpass -p "${{ secrets.SSH_PASSWORD }}" scp ./* ${{ vars.SSH_USERNAME }}@${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
+          sshpass -e scp ./* ${{ vars.SSH_USERNAME }}@${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
 
   report:
     name: Report
