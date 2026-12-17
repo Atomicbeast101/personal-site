@@ -90,6 +90,7 @@ jobs:
 
       - name: Upload files to gitea-pages container
         run: |
+          apt update
           apt install sshpass -y
           sshpass -p "${{ secrets.SSH_PASSWORD }}" scp ./* ${{ vars.SSH_USERNAME }}@${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
 
