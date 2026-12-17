@@ -59,10 +59,14 @@ jobs:
       - name: Generate Content
         run: python site/generate_content.py --source config.yml --destination site/data/en
 
-      - name: Build Site
-        uses: jakejarvis/hugo-build-action@master
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v2
         with:
-          args: --configDir site --minify --buildDrafts
+          hugo-version: 'latest'
+          extended: true
+        
+      - name: Build Hugo Site
+        run: hugo --source site --minify --buildDrafts
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
