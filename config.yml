@@ -158,7 +158,7 @@ projects:
   - name: Home Automation
     date: 2024-10
     tech: Docker, ESPHome, Home-Assistant
-    link: null
+    link: https://github.com/Atomicbeast101/home-automation
     summary: A personal project integrating various IoT devices and developing automated workflows to simplify home management, improve convenience, and enhance everyday living.
     resume: false
   - name: Homelab

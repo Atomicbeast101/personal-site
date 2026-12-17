@@ -87,8 +87,14 @@ jobs:
         with:
           name: resume
           path: ./
-
-      # TODO: Figure out good solution to host it at test.adambrodack.com
+      
+      - name: Upload files to gitea-pages container
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          scp ./* ${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
 
   report:
     name: Report
