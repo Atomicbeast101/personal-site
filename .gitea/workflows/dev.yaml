@@ -42,6 +42,8 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
+        with:
+          submodules: true
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -66,13 +68,15 @@ jobs:
           extended: true
 
       - name: Build Hugo Site
-        run: hugo --source site --minify --buildDrafts
-        
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          publish_dir: ./public
+
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
         with:
           name: site
-          path: ./site/public
+          path: ./public
 
   publish:
     name: Publish
