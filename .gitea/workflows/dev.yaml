@@ -88,15 +88,19 @@ jobs:
           name: resume
           path: ./
       
-      - name: Upload files to gitea-pages container
-        uses: appleboy/scp-action@v1
-        with:
-          host: ${{ vars.SSH_HOST }}
-          username: ${{ vars.SSH_USERNAME }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: 22
-          source: ./*
-          target: /root/apps/data/gitea-pages/
+      - name: Debug
+        run: |
+          nslookup ${{ vars.SSH_HOST }}
+
+      # - name: Upload files to gitea-pages container
+      #   uses: appleboy/scp-action@v1
+      #   with:
+      #     host: ${{ vars.SSH_HOST }}
+      #     username: ${{ vars.SSH_USERNAME }}
+      #     password: ${{ secrets.SSH_PASSWORD }}
+      #     port: 22
+      #     source: ./*
+      #     target: /root/apps/data/gitea-pages/
 
   report:
     name: Report
