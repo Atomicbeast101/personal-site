@@ -68,13 +68,11 @@ jobs:
       - name: Build Hugo Site
         run: hugo --source site --minify --buildDrafts
         
-      - run: ls ./site
-
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
         with:
           name: site
-          path: ./public
+          path: ./site/public
 
   publish:
     name: Publish
