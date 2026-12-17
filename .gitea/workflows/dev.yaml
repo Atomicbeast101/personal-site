@@ -94,7 +94,7 @@ jobs:
         run: |
           apt update
           apt install sshpass -y
-          sshpass -e scp -o StrictHostKeyChecking=no ./* ${{ vars.SSH_USERNAME }}@${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
+          sshpass -e scp -o StrictHostKeyChecking=no -r ./ ${{ vars.SSH_USERNAME }}@${{ vars.SSH_HOST }}:/root/apps/data/gitea-pages/
 
   report:
     name: Report
