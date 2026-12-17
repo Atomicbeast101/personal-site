@@ -68,7 +68,7 @@ jobs:
           extended: true
 
       - name: Build Hugo Site
-        run: hugo --source site --minify --buildDrafts
+        run: hugo --source site --minify --buildDrafts --gc
         
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
