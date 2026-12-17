@@ -65,7 +65,7 @@ jobs:
           hugo-version: 'latest'
           extended: true
         
-      - run: ls ./
+      - run: ls ./site
 
       - name: Build Hugo Site
         run: hugo --source site --minify --buildDrafts
