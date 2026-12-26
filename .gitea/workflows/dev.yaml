@@ -25,11 +25,8 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f resume/requirements.txt ]; then pip install -r resume/requirements.txt; fi
 
-      - name: Generate CV Template
-        run: python resume/convert_to_cv.py --source config.yml --template resume/template.yml --destination resume/generated.yml
-
       - name: Build Resume
-        run: rendercv render resume/generated.yml --pdf-path resume.pdf
+        run: bash resume/generate.sh
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v3

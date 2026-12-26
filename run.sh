@@ -1,10 +1,9 @@
 #!/bin/bash
 
 # Generate resume
-.venv/bin/python resume/convert_to_cv.py --source config.yml --template resume/template.yml --destination resume/generated.yml
-.venv/bin/rendercv render resume/generated.yml --pdf-path resume.pdf
+bash resume/generate.sh
 cp resume/resume.pdf site/content/resume.pdf
 
 # # Run hugo site
-.venv/bin/python site/generate_content.py --source config.yml --destination site/data/en
+bash site/generate.sh
 hugo server -s site
