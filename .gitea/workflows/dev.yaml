@@ -8,7 +8,7 @@ env:
   PYTHON_VERSION: 3.12
   HUGO_VERSION: 0.173.1
   HUGO_BASEURL: https://test.adambrodack.com
-  HUGO_PARAMS_PLAUSIBLE_SCRIPT_ID: pa-DepGjsrZ1Vq9B0Q9WQzwS
+  HUGOxPARAMSxPLAUSIBLExSCRIPT_ID: pa-DepGjsrZ1Vq9B0Q9WQzwS
 
 jobs:
   resume:
@@ -67,8 +67,6 @@ jobs:
           extended: true
 
       - name: Build Hugo Site
-        env:
-          HUGO_PARAMS_PLAUSIBLE_SCRIPT_ID: ${{ env.HUGO_PARAMS_PLAUSIBLE_SCRIPT_ID }}
         run: hugo --source site --baseURL ${{ env.HUGO_BASEURL }}
         
       - name: Upload Artifact
