@@ -6,7 +6,7 @@ on:
 
 env:
   PYTHON_VERSION: 3.12
-  HUGO_VERSION: 0.167.0
+  HUGO_VERSION: 0.173.1
 
 jobs:
   resume:
@@ -56,12 +56,12 @@ jobs:
         run: mkdir -p site/data/en
 
       - name: Generate Content
-        run: python site/generate_content.py --source config.yml --destination site/data/en
+        run: bash site/generate.sh
 
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 'latest'
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
       - name: Build Hugo Site

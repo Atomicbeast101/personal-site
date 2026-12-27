@@ -1,5 +1,5 @@
 baseURL = "https://adambrodack.com"
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Adam Brodack'
 theme = 'hugo-noir'
 
