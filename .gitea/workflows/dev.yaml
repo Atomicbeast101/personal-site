@@ -66,7 +66,7 @@ jobs:
 
       - name: Build Hugo Site
         env:
-          HUGO_BASEURL: ${{ case(github.ref_name == 'dev', 'test.adambrodack.com', github.ref_name == 'main', 'adambrodack.com', 'localhost') }}
+          HUGO_BASEURL: ${{ github.ref_name == 'main' && 'https://adambrodack.com' || (startsWith(github.ref_name, 'release/') && 'https://test.adambrodack.com' || 'https://fake.adambrodack.com') }}
         run: hugo --source site --baseURL https://${{ env.HUGO_BASEURL }}
         
       - name: Upload Artifact
