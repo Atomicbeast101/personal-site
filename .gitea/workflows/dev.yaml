@@ -7,7 +7,7 @@ on:
 env:
   PYTHON_VERSION: 3.12
   HUGO_VERSION: 0.173.1
-  HUGO_BASEURL: https://test.adambrodack.com
+  DOMAIN: test.adambrodack.com
   HUGOxPARAMSxPLAUSIBLExSCRIPT_ID: pa-DepGjsrZ1Vq9B0Q9WQzwS
 
 jobs:
@@ -67,7 +67,7 @@ jobs:
           extended: true
 
       - name: Build Hugo Site
-        run: hugo --source site --baseURL ${{ env.HUGO_BASEURL }}
+        run: hugo --source site --baseURL https://${{ env.DOMAIN }}
         
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
