@@ -93,10 +93,10 @@ jobs:
           name: resume
           path: ./
 
-      - name: Deploy to GitHub Pages
+      - name: Publish to gh-pages Branch
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.GITHUBPAGES_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./
 
   report:
