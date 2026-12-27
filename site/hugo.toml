@@ -1,7 +1,7 @@
 baseURL = "https://adambrodack.com"
 locale = "en-us"
 title = "Adam Brodack"
-theme = "hugo-noir"
+theme = ["hugo-noir", "plausible-hugo"]
 
 # URL handling
 relativeURLs = true
@@ -13,10 +13,6 @@ canonifyURLs = true
   tag = "tags"
 
 # Analytics
-[module]
-  [[module.imports]]
-    path = "github.com/divinerites/plausible-hugo/v2"
-
 [params.plausible]
   enable = true
   script_id = "<...>"
