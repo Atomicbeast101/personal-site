@@ -8,6 +8,7 @@ env:
   PYTHON_VERSION: 3.12
   HUGO_VERSION: 0.173.1
   HUGO_BASEURL: https://test.adambrodack.com
+  HUGO_PARAMS_PLAUSIBLE_SCRIPT_ID: pa-DepGjsrZ1Vq9B0Q9WQzwS
 
 jobs:
   resume:
