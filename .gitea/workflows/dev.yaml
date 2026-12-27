@@ -25,6 +25,11 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f resume/requirements.txt ]; then pip install -r resume/requirements.txt; fi
 
+      - name: Debug
+        run: |
+          ls -ls
+          ls -ls resume
+
       - name: Build Resume
         run: bash resume/generate.sh
 
