@@ -93,16 +93,11 @@ jobs:
           name: resume
           path: ./
 
-      - name: Upload Combined Artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: ./
-
-      - name: Deploy to Github Pages
-        env:
-          name: github-pages
-          url: ${{ env.HUGO_BASEURL }}
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUBPAGES_TOKEN }}
+          publish_dir: ./
 
   report:
     name: Report
