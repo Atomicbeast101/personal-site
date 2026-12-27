@@ -27,8 +27,8 @@ jobs:
 
       - name: Debug
         run: |
-          ls -ls
-          ls -ls resume
+          ls -lsa
+          ls -lsa resume
 
       - name: Build Resume
         run: bash resume/generate.sh
