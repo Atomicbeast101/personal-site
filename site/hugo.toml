@@ -17,6 +17,7 @@ canonifyURLs = true
   enable = true
   selfhosted_domain = "a.potatolab.dev"
   script_id = "<...>"
+  gitstar = false
 
 # Main menu (used as a fallback if language-specific menus are not fully defined or if not using multilingual features)
 # For multilingual sites, it's generally better to define menus within each language block as shown above.
