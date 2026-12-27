@@ -15,6 +15,7 @@ canonifyURLs = true
 # Analytics
 [params.plausible]
   enable = true
+  selfhosted_domain = a.potatolab.dev
   script_id = "<...>"
 
 # Main menu (used as a fallback if language-specific menus are not fully defined or if not using multilingual features)
