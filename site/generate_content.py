@@ -76,7 +76,7 @@ def main():
             'company': experience['company'],
             'role': experience['roles'][0],
             'period': f"{convert_date(experience['start'])} - {convert_date(experience['end'])}",
-            'logo': f"/images/company/{str(experience['company']).lower().replace(' ', '_').replace(',', '')}.png",
+            # 'logo': f"/company/{str(experience['company']).lower().replace(' ', '_').replace(',', '')}.png",
             'description': None, # TODO
             'responsibilities': experience['highlights']
         }
@@ -110,7 +110,7 @@ def main():
             'title': project['name'],
             'description': project['summary'],
             'tech': project['tech'],
-            'image': f"/images/projects/{project['name'].lower().replace(' ', '_')}.jpg",
+            'image': f"/projects/{project['name'].lower().replace(' ', '_')}.jpg",
             'link': project['link']
         }
         template['projects'].append(to_add)
