@@ -1,0 +1,188 @@
+# General (Name, Contact Info, Summary)
+general:
+  name: Adam Brodack
+  title: Network DevOps Engineer
+  location: St. Louis, MO/Chicago, IL
+  contact:
+    email: contact@brodack.net
+    linkedin: adambrodack
+    github: atomicbeast101
+    website: https://adambrodack.com/
+  summary:
+    - Network/DevOps Engineer specializing in automating the deployment, configuration, and management of network and application infrastructure using DevOps tools and configuration management solutions.
+
+# Work Experience (Ordered by Date Automatically)
+experiences:
+  - company: The Dow Chemical Company
+    roles:
+      - Network DevOps Engineer
+    start: 2019-06
+    end: present
+    location: Midland, MI/St. Louis, MO
+    highlights:
+      - Helped develop an AI-powered troubleshooting assistant that streamlined network security investigations and improved end-user support efficiency.
+      - Streamlined network operations and implemented automation across WAN, VPN, and voice services by leveraging NetBox as a centralized network source of truth.
+      - Developed and maintained applications to support daily operations, leveraging Cisco technologies and internally developed solutions.
+      - Enhanced asset management processes to improve the accuracy, reliability, and reporting of network asset valuations.
+      - "Research and deploy a centralized monitoring tool to monitor Dow's global network using the following solutions: Grafana & SolarWinds."
+  - company: IP.com, LLC
+    roles:
+      - DevOps Engineer Intern/Part-Time
+    start: 2018-05
+    end: 2019-05
+    location: Rochester, NY
+    highlights:
+      - Maintained and supported Grafana and Prometheus monitoring systems to ensure infrastructure visibility and operational reliability.
+      - Deployed an enhanced version of the Prometheus vmware_exporter to improve monitoring capabilities for VMware ESXi environments.
+      - Developed and deployed a custom Python-based UPS monitoring application that automated server shutdowns based on UPS runtime thresholds during power outages.
+      - Supported server hardware upgrades and decommissioning across office and datacenter environments. Contributed to new datacenter planning, rack layout design, and server hardware migration to the new facility.
+      - Assisted in migrating a legacy MySQL cluster to an enhanced MySQL High Availability (MHA) architecture to improve database resilience and availability.
+      - Researched Kubernetes technology and evaluated its potential applications within existing infrastructure to identify opportunities for containerization and infrastructure modernization.
+  - company: Ameren Corporation
+    roles:
+      - App Developer Intern
+    start: 2017-05
+    end: 2017-08
+    location: St. Louis, MO
+    highlights:
+      - Developed and maintained C# applications to support business operations, including log analysis, automated deployments, and SSL/TLS certificate expiration notifications.
+      - Designed and implemented a database to track SSL/TLS certificates and monitor expiration dates, improving certificate lifecycle management.
+      - Focused approximately 80% of development efforts on C# application development and 20% on database development and redesigning the monitoring system's web interface.
+
+# Volunteering
+volunteering:
+  - role: Development Committee
+    organization: St. Joseph Hearing + Speech
+    period: 2024 - 2026
+    description: Worked with team to develop plans to fundraise money to help run programs for Deaf & Hard-of-Hearing students locally and globally via remote services at St. Joseph.
+  - role: RIT/NTID Part-Time Recruiter
+    organization: Dow Chemical
+    period: 2021 - Present
+    description: Involved in recruiting Deaf/Hard-of-Hearing students from RIT/NTID to join internship or full-time positions at Dow Chemical.
+
+# Skills
+skills:
+  - category: Systems Administration
+    section: 1
+    list:
+      - name: Windows
+        icon: devicon-windows11-original
+      - name: Linux
+        icon: devicon-linux-plain
+      - name: Proxmox VE
+        icon: devicon-proxmox-plain-wordmark
+      - name: VMware vSphere
+        icon: devicon-vsphere-plain
+      - name: Hyper-V
+        icon: devicon-hyperv-original-wordmark
+  - category: Enterprise Applications
+    section: 1
+    list:
+      - name: SolarWinds
+        icon: null
+      - name: Grafana
+        icon: null
+      - name: Netbox
+        icon: null
+      - name: Palo Alto
+        icon: null
+      - name: ServiceNow
+        icon: null
+      - name: Cisco ThousandEyes
+        icon: null
+      - name: PostgreSQL
+        icon: devicon-postgresql-plain
+  - category: Networking
+    section: 1
+    list:
+      - name: Cisco Switches/Routers
+        icon: null
+      - name: HP Switches
+        icon: null
+      - name: Palo Alto
+        icon: null
+      - name: Cradlepoint
+        icon: null
+  - category: DevOps
+    section: 2
+    list:
+      - name: Azure DevOps
+        icon: devicon-azuredevops-plain
+      - name: GitHub Actions
+        icon: devicon-githubactions-plain
+      - name: Ansible
+        icon: devicon-ansible-plain
+      - name: Docker
+        icon: devicon-docker-plain
+      - name: Kubernetes
+        icon: devicon-kubernetes-plain
+  - category: Programming/Scripting
+    section: 2
+    list:
+      - name: Python
+        icon: devicon-python-plain
+      - name: Java
+        icon: devicon-java-plain
+      - name: C#
+        icon: devicon-csharp-plain
+      - name: JavaScript
+        icon: devicon-javascript-plain
+      - name: Bash
+        icon: devicon-bash-plain
+
+# Education
+education:
+  - name: Rochester Institute of Technology
+    degree: Networking & Systems Administration
+    level: BS
+    # graduated: 2019-05
+
+# Projects
+projects:
+  - name: Hydroponics
+    start: 2026-06
+    end_date: present
+    tech: IoT Monitoring, ESPHome, Home-Assistant
+    link: https://github.com/atomicbeast101/hydroponics
+    summary: Designed and built a 3D-printed hydroponics tower for growing edible plants, integrating ESPHome-based automation to control grow lights, water pumps, and ventilation fans. Implemented sensor monitoring for temperature, CO₂, pH, and total dissolved solids (TDS) to support plant health and optimize growing conditions.
+  - name: Personal Site
+    date: 2026-10
+    tech: Bash, Gitea (GitHub) CI/CD, Hugo, Python
+    link: https://github.com/atomicbeast101/personal-site
+    summary: Developed a YAML-driven automation pipeline to generate and deploy a personal website using Hugo and a professional resume using RenderCV. Integrated DevOps CI/CD workflows to automate content generation, builds, and deployment, maintaining a consistent source of truth across both platforms.
+  - name: Smart Doorbell
+    date: 2024-10
+    tech: PCB Design, ESPHome, Home-Assistant
+    link: https://github.com/Atomicbeast101/smart-doorbell
+    summary: A KiCad-designed smart doorbell PCB that utilizes the existing doorbell transformer to power the board, the doorbell button wiring to detect actions, and controls the chime.
+  - name: Home Automation
+    date: 2024-10
+    tech: Docker, ESPHome, Home-Assistant
+    link: https://github.com/Atomicbeast101/home-automation
+    summary: A personal project integrating various IoT devices and developing automated workflows to simplify home management, improve convenience, and enhance everyday living.
+    resume: false
+  - name: Homelab
+    start_date: 2017-08
+    end_date: present
+    tech: Ansible, Docker, Linux, TalosOS (Kubernetes), Ubiquiti
+    link: https://github.com/atomicbeast101/homelab
+    summary: A personal data center for experimenting with enterprise hardware, self-hosted applications, and infrastructure automation. Powers projects ranging from cloud hosting and home automation to monitoring just about everything—because more data is always better.
+
+# Hobbies
+hobbies:
+  - Camping/Hiking
+  - Gym
+  - Homelab
+  - DIY 3D-Printing/IoT
+  - PC Gaming
+
+# Awards
+awards:
+  - name: Eagle Scout
+    where: Boy Scouts of America
+    when: 05/01/2012
+
+certifications: []
+  # - name: Example
+  #   when: 12/01/2024
+  #   url: https://example.com/

@@ -1,0 +1,6 @@
+[submodule "site/themes/hugo-noir"]
+	path = site/themes/hugo-noir
+	url = https://github.com/prxshetty/hugo-noir.git
+[submodule "site/themes/plausible-hugo"]
+	path = site/themes/plausible-hugo
+	url = https://github.com/divinerites/plausible-hugo.git
