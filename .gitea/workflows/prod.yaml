@@ -6,7 +6,8 @@ on:
 
 env:
   PYTHON_VERSION: 3.12
-  HUGO_VERSION: 0.167.0
+  HUGO_VERSION: 0.173.1
+  HUGO_BASEURL: https://adambrodack.com
 
 jobs:
   resume:
@@ -25,11 +26,8 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f resume/requirements.txt ]; then pip install -r resume/requirements.txt; fi
 
-      - name: Generate CV Template
-        run: python resume/convert_to_cv.py --source config.yml --template resume/template.yml --destination resume/generated.yml
-
       - name: Build Resume
-        run: rendercv render resume/generated.yml --pdf-path resume.pdf
+        run: bash resume/generate.sh
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
@@ -42,6 +40,8 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
+        with:
+          submodules: recursive
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -57,18 +57,22 @@ jobs:
         run: mkdir -p site/data/en
 
       - name: Generate Content
-        run: python site/generate_content.py --source config.yml --destination site/data/en
+        run: bash site/generate.sh
 
-      - name: Build Site
-        uses: jakejarvis/hugo-build-action@master
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v2
         with:
-          args: --configDir site --minify --buildDrafts
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
 
+      - name: Build Hugo Site
+        run: hugo --source site --baseURL ${{ env.HUGO_BASEURL }}
+        
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
         with:
           name: site
-          path: ./public
+          path: ./site/public
 
   publish:
     name: Publish
@@ -88,8 +92,16 @@ jobs:
           name: resume
           path: ./
 
-      # TODO: Github Pages
-      # https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+      - name: Upload Combined Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./
+
+      - name: Deploy to Github Pages
+        env:
+          name: github-pages
+          url: ${{ env.HUGO_BASEURL }}
+        uses: actions/deploy-pages@v4
 
   report:
     name: Report

@@ -7,6 +7,7 @@ on:
 env:
   PYTHON_VERSION: 3.12
   HUGO_VERSION: 0.173.1
+  HUGO_BASEURL: https://test.adambrodack.com
 
 jobs:
   resume:
@@ -65,8 +66,6 @@ jobs:
           extended: true
 
       - name: Build Hugo Site
-        env:
-          HUGO_BASEURL: ${{ github.ref_name == 'main' && 'https://adambrodack.com' || (github.ref_name == 'dev' && 'https://test.adambrodack.com' || 'https://fake.adambrodack.com') }}
         run: hugo --source site --baseURL ${{ env.HUGO_BASEURL }}
         
       - name: Upload Artifact
